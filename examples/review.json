@@ -1,0 +1,109 @@
+{
+  "question": "在这次检索中，甲索引命中更多，去重后的文献也更多吗？",
+  "plan": {
+    "hypotheses": [
+      "H1 甲命中更多来自独立文献增量，去重后甲仍有更多文献。",
+      "H2 甲命中更多来自重复记录，去重后两者数量相同。"
+    ],
+    "tasks": [
+      {
+        "id": "A",
+        "status": "可执行",
+        "task": "核对甲的原始命中数与去重文献数。",
+        "pointer": "/passages/0"
+      },
+      {
+        "id": "B",
+        "status": "可执行",
+        "task": "核对乙的原始命中数与去重文献数。",
+        "pointer": "/passages/0"
+      },
+      {
+        "id": "C",
+        "status": "需授权",
+        "task": "查阅受限的第三份比对清单。"
+      },
+      {
+        "id": "D",
+        "status": "缺口→验证设计",
+        "task": "需要逐篇标识才能核对两份文献集合的交集。"
+      }
+    ]
+  },
+  "sources": {
+    "A": {
+      "schema_version": 1,
+      "command": "knowledge read",
+      "task_id": "A",
+      "request": {
+        "evidence_ids": [
+          "summary-A"
+        ]
+      },
+      "retrieved_at": "2026-01-01T00:00:00+00:00",
+      "collection": "illustrative",
+      "response": {
+        "title": "甲索引检索汇总表（虚构）",
+        "passages": [
+          {
+            "scope": "同一检索式与时段，按文献标识去重",
+            "values": {
+              "命中条数": 120,
+              "独立文献篇数": 90
+            }
+          }
+        ]
+      },
+      "sha256": "84186bc34e98934faa3799740c0d24649a8bd2f62486809268dfc00a819e8df0"
+    },
+    "B": {
+      "schema_version": 1,
+      "command": "knowledge read",
+      "task_id": "B",
+      "request": {
+        "evidence_ids": [
+          "summary-B"
+        ]
+      },
+      "retrieved_at": "2026-01-01T00:00:00+00:00",
+      "collection": "illustrative",
+      "response": {
+        "title": "乙索引检索汇总表（虚构）",
+        "passages": [
+          {
+            "scope": "同一检索式与时段，按文献标识去重",
+            "values": {
+              "命中条数": 105,
+              "独立文献篇数": 90
+            }
+          }
+        ]
+      },
+      "sha256": "98637620147dfaea810f4c641a30f76f721625688ce7ef97ea7eb8de79724640"
+    }
+  },
+  "initial_table": [
+    {
+      "id": "A",
+      "title": "甲索引检索汇总表（虚构）",
+      "pointer": "/passages/0",
+      "scope": "同一检索式与时段，按文献标识去重",
+      "values": {
+        "命中条数": 120,
+        "独立文献篇数": 99
+      }
+    },
+    {
+      "id": "B",
+      "title": "乙索引检索汇总表（虚构）",
+      "pointer": "/passages/0",
+      "scope": "同一检索式与时段，按文献标识去重",
+      "values": {
+        "命中条数": 105,
+        "独立文献篇数": 90
+      }
+    }
+  ],
+  "answer": "没有。去重后甲乙的文献数相同，甲多出的命中来自更多的重复记录。",
+  "limitations": "两份汇总表均未列出逐篇标识。即使总数相等，也无法判断两份文献集合是否相同。"
+}
